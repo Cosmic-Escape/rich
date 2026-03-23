@@ -5,7 +5,7 @@ import pytest
 
 from rich.console import Console
 from rich.file_proxy import FileProxy
-
+from rich.live import Live
 
 def test_empty_bytes():
     console = Console()
@@ -35,3 +35,18 @@ def test_new_lines():
     assert file.getvalue() == "-\n"
     file_proxy.flush()
     assert file.getvalue() == "-\n-\n"
+
+
+def test_fileproxy_isatty():
+
+    console = Console()
+
+    before = sys.stdout.isatty()
+
+    with Live("test", console=console, redirect_stdout=True):
+        inside = sys.stdout.isatty()
+
+    after = sys.stdout.isatty()
+
+    assert inside == before
+    assert after == before
